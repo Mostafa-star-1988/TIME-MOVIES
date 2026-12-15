@@ -1,0 +1,6 @@
+{
+  "name": "TIME MOVIES",
+  "description": "A modern entertainment streaming platform for discovering and watching licensed movies, documentaries, and TV series.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

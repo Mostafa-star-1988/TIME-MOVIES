@@ -1,0 +1,169 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidTitleId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.uid is string
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 100
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWatchlistItem(data, userId, titleId) {
+      return data.keys().hasAll(['userId', 'titleId', 'title', 'mediaType', 'addedAt'])
+        && data.keys().hasOnly(['userId', 'titleId', 'title', 'mediaType', 'addedAt'])
+        && data.userId is string
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && isValidTitleId(data.titleId)
+        && data.titleId == titleId
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 160
+        && data.mediaType is string
+        && (data.mediaType == 'movie' || data.mediaType == 'series')
+        && data.addedAt is timestamp;
+    }
+
+    function isValidWatchProgress(data, userId, titleId) {
+      return data.keys().hasAll(['userId', 'titleId', 'episodeId', 'progressSeconds', 'durationSeconds', 'completed', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'titleId', 'episodeId', 'progressSeconds', 'durationSeconds', 'completed', 'updatedAt'])
+        && data.userId is string
+        && data.userId == request.auth.uid
+        && data.userId == userId
+        && isValidTitleId(data.titleId)
+        && data.titleId == titleId
+        && data.episodeId is string
+        && data.episodeId.size() <= 64
+        && data.episodeId.matches('^[a-zA-Z0-9_\\-]*$')
+        && (data.progressSeconds is int || data.progressSeconds is float)
+        && data.progressSeconds >= 0
+        && data.progressSeconds <= 86400
+        && (data.durationSeconds is int || data.durationSeconds is float)
+        && data.durationSeconds >= 0
+        && data.durationSeconds <= 86400
+        && (data.durationSeconds == 0 || data.progressSeconds <= data.durationSeconds + 1)
+        && data.completed is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function hasUserProfile(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'updatedAt']);
+      allow delete: if isVerifiedUser() && isValidId(userId) && isOwner(userId);
+
+      match /watchlist/{titleId} {
+        allow get: if isValidId(userId) && isValidTitleId(titleId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidTitleId(titleId)
+          && isOwner(userId)
+          && isValidWatchlistItem(incoming(), userId, titleId)
+          && incoming().addedAt == request.time
+          && hasUserProfile(userId);
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidTitleId(titleId)
+          && isOwner(userId)
+          && isValidWatchlistItem(incoming(), userId, titleId)
+          && incoming().userId == existing().userId
+          && incoming().titleId == existing().titleId
+          && incoming().addedAt == request.time
+          && hasUserProfile(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'mediaType', 'addedAt']);
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidTitleId(titleId)
+          && isOwner(userId);
+      }
+
+      match /watchProgress/{titleId} {
+        allow get: if isValidId(userId) && isValidTitleId(titleId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidTitleId(titleId)
+          && isOwner(userId)
+          && isValidWatchProgress(incoming(), userId, titleId)
+          && incoming().updatedAt == request.time
+          && hasUserProfile(userId);
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidTitleId(titleId)
+          && isOwner(userId)
+          && isValidWatchProgress(incoming(), userId, titleId)
+          && incoming().userId == existing().userId
+          && incoming().titleId == existing().titleId
+          && incoming().updatedAt == request.time
+          && hasUserProfile(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['episodeId', 'progressSeconds', 'durationSeconds', 'completed', 'updatedAt']);
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidTitleId(titleId)
+          && isOwner(userId);
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "appId": "com.timemovies.app",
+  "appName": "TIME MOVIES",
+  "webDir": "dist",
+  "backgroundColor": "#09090B",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#09090B",
+    "allowMixedContent": false
+  }
+}

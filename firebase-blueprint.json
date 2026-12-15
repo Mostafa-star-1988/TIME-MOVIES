@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated viewer profile for TIME MOVIES personal library sync.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Viewer display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Viewer email address (isolated to owner read/write)."
+        },
+        "photoURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Optional profile avatar URL."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "A movie or TV series saved to a user's personal watchlist.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "titleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Catalog identifier for the movie or TV show."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Display title of the saved movie or show."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["movie", "series"],
+          "description": "Whether the saved title is a movie or a TV series."
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when added to watchlist."
+        }
+      },
+      "required": ["userId", "titleId", "title", "mediaType", "addedAt"]
+    },
+    "WatchProgress": {
+      "title": "WatchProgress",
+      "description": "Playback checkpoint for Continue Watching across sessions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Owner Firebase Auth UID."
+        },
+        "titleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Catalog identifier for the movie or TV show."
+        },
+        "episodeId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]*$",
+          "description": "Episode identifier for TV series, or empty string for movies."
+        },
+        "progressSeconds": {
+          "type": "number",
+          "description": "Current playback position in seconds."
+        },
+        "durationSeconds": {
+          "type": "number",
+          "description": "Total duration of the stream in seconds."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "True when viewer has finished watching."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last saved playback checkpoint."
+        }
+      },
+      "required": [
+        "userId",
+        "titleId",
+        "episodeId",
+        "progressSeconds",
+        "durationSeconds",
+        "completed",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents owned strictly by the matching authenticated user."
+    },
+    "/users/{userId}/watchlist/{titleId}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "Personal watchlist items saved by the authenticated user."
+    },
+    "/users/{userId}/watchProgress/{titleId}": {
+      "schema": { "$ref": "#/entities/WatchProgress" },
+      "description": "Continue Watching playback timestamps per title for the authenticated user."
+    }
+  }
+}
