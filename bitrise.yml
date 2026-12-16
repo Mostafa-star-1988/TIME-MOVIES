@@ -1,0 +1,35 @@
+format_version: "13"
+default_step_lib_source: https://github.com/bitrise-io/bitrise-steplib.git
+project_type: other
+
+workflows:
+  build_apk:
+    title: TIME MOVIES - Debug APK
+    steps:
+      - git-clone@8: {}
+      - script@1:
+          title: Install Node dependencies and sync Capacitor Android project
+          inputs:
+            - content: |-
+                #!/usr/bin/env bash
+                set -euo pipefail
+
+                if ! command -v node >/dev/null 2>&1 || [ "$(node -p 'Number(process.versions.node.split(".")[0])')" -lt 22 ]; then
+                  if ! command -v nvm >/dev/null 2>&1; then
+                    echo "Node.js 22 or newer is required, and nvm is unavailable on this stack."
+                    exit 1
+                  fi
+                  nvm install 22
+                  nvm use 22
+                fi
+
+                npm install
+                npm run android:sync
+      - install-missing-android-tools@3: {}
+      - android-build@1:
+          inputs:
+            - project_location: android
+            - module: app
+            - variant: debug
+            - build_type: apk
+      - deploy-to-bitrise-io@2: {}
