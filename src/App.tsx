@@ -674,18 +674,40 @@ function StreamingApp() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
-                {filteredByGenre.map((item) => (
-                  <MediaCard
-                    key={item.id}
-                    item={item}
-                    progress={getProgress(item.id)}
-                    isSaved={isInWatchlist(item.id)}
-                    onSelect={(it) => setDetailItem(it)}
-                    onPlay={(it) => handlePlay(it)}
-                    onToggleWatchlist={handleToggleWatchlist}
-                  />
-                ))}
+              <div className="space-y-10">
+                {Array.from(new Set(filteredByGenre.map((item) => item.releaseYear)))
+                  .sort((a, b) => b - a)
+                  .map((year) => {
+                    const yearItems = filteredByGenre.filter((item) => item.releaseYear === year);
+                    return (
+                      <section key={year} aria-labelledby={`release-year-${year}`} className="space-y-4">
+                        <div className="flex items-end justify-between border-b border-white/[0.08] pb-3">
+                          <div className="flex items-center gap-3">
+                            <h2 id={`release-year-${year}`} className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                              {year}
+                            </h2>
+                            <span className="rounded-full bg-amber-500/10 border border-amber-400/20 px-2.5 py-1 text-[11px] font-semibold text-amber-300">
+                              {yearItems.length} {yearItems.length === 1 ? 'TITLE' : 'TITLES'}
+                            </span>
+                          </div>
+                          <span className="text-[10px] uppercase tracking-[0.2em] text-zinc-500">Release year</span>
+                        </div>
+                        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+                          {yearItems.map((item) => (
+                            <MediaCard
+                              key={item.id}
+                              item={item}
+                              progress={getProgress(item.id)}
+                              isSaved={isInWatchlist(item.id)}
+                              onSelect={(it) => setDetailItem(it)}
+                              onPlay={(it) => handlePlay(it)}
+                              onToggleWatchlist={handleToggleWatchlist}
+                            />
+                          ))}
+                        </div>
+                      </section>
+                    );
+                  })}
               </div>
             )}
           </div>
