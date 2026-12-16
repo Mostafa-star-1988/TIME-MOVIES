@@ -707,10 +707,9 @@ export function VideoPlayerModal({
             </button>
           </div>
         </div>
-      )}
+      </div>
         </>
       )}
-      </div>
     </div>
   );
 }
