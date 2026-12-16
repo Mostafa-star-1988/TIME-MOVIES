@@ -403,7 +403,7 @@ export const CATALOG: MediaTitle[] = [
           'https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20(1080p).mp4',
       },
     ],
-  },,
+  },
 
   {
     id: 'spring',
