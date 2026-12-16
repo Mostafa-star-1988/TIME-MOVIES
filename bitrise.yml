@@ -1,35 +1,59 @@
-format_version: "13"
+format_version: "26"
 default_step_lib_source: https://github.com/bitrise-io/bitrise-steplib.git
-project_type: other
+project_type: android
+
+meta:
+  bitrise.io:
+    stack: ubuntu-noble-24.04-bitrise-2025-android
+    machine_type_id: elite
+
+app:
+  envs:
+    - PROJECT_LOCATION: android
+      opts:
+        is_expand: false
+    - MODULE: app
+      opts:
+        is_expand: false
+    - VARIANT: debug
+      opts:
+        is_expand: false
 
 workflows:
   build_apk:
     title: TIME MOVIES - Debug APK
+    summary: Install web dependencies, sync Capacitor Android, and build a debug APK.
+    description: Prepare the Vite web app, generate the Capacitor Android project files, install required Android SDK components, build the debug APK, and publish the artifact.
+    tools:
+      nodejs: 22:latest
     steps:
       - git-clone@8: {}
       - script@1:
-          title: Install Node dependencies and sync Capacitor Android project
+          title: Install npm dependencies and sync Capacitor Android
           inputs:
             - content: |-
                 #!/usr/bin/env bash
                 set -euo pipefail
 
-                if ! command -v node >/dev/null 2>&1 || [ "$(node -p 'Number(process.versions.node.split(".")[0])')" -lt 22 ]; then
-                  if ! command -v nvm >/dev/null 2>&1; then
-                    echo "Node.js 22 or newer is required, and nvm is unavailable on this stack."
-                    exit 1
-                  fi
-                  nvm install 22
-                  nvm use 22
-                fi
-
+                node --version
+                npm --version
                 npm install
                 npm run android:sync
-      - install-missing-android-tools@3: {}
+
+                test -d node_modules/@capacitor/android/capacitor
+                test -f android/capacitor.settings.gradle
+                test -d dist
+      - install-missing-android-tools@3:
+          inputs:
+            - gradlew_path: "$PROJECT_LOCATION/gradlew"
       - android-build@1:
           inputs:
-            - project_location: android
-            - module: app
-            - variant: debug
+            - project_location: "$PROJECT_LOCATION"
+            - module: "$MODULE"
+            - variant: "$VARIANT"
             - build_type: apk
-      - deploy-to-bitrise-io@2: {}
+      - deploy-to-bitrise-io@3: {}
+
+trigger_map:
+  - push_branch: main
+    workflow: build_apk
