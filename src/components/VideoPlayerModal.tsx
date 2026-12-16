@@ -73,7 +73,7 @@ export function VideoPlayerModal({
   const [episodesOpen, setEpisodesOpen] = useState(false);
 
   const activeSourceUrl = episode ? episode.videoUrl : item?.videoUrl || '';
-  const youtubeVideoId = activeSourceUrl.match(/(?:youtube\\.com\\/(?:watch\\?v=|embed\\/)|youtu\\.be\\/)([A-Za-z0-9_-]{11})/)?.[1] || null;
+  const youtubeVideoId = activeSourceUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/)?.[1] || null;
   const isYouTubeSource = Boolean(youtubeVideoId);
   const activeEpisodeId = episode?.id || '';
 
