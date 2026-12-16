@@ -38,7 +38,7 @@ jobs:
 
       - name: Set up Android SDK
         run: |
-          set -euo pipefail
+          set -eu
           echo "ANDROID_HOME=$ANDROID_HOME"
           SDKMANAGER="$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)"
           if [ -z "$SDKMANAGER" ]; then
