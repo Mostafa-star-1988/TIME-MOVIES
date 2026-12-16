@@ -522,6 +522,7 @@ export function VideoPlayerModal({
       )}
 
       {!isYouTubeSource && (
+        <>
       {/* Bottom Controls Bar */}
       <div
         className={`absolute bottom-0 left-0 right-0 px-4 sm:px-6 pb-5 pt-12 bg-gradient-to-t from-black/90 via-black/55 to-transparent space-y-3 transition-opacity duration-200 ${
@@ -706,6 +707,8 @@ export function VideoPlayerModal({
             </button>
           </div>
         </div>
+      )}
+        </>
       )}
       </div>
     </div>
