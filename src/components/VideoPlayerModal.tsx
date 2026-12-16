@@ -73,6 +73,8 @@ export function VideoPlayerModal({
   const [episodesOpen, setEpisodesOpen] = useState(false);
 
   const activeSourceUrl = episode ? episode.videoUrl : item?.videoUrl || '';
+  const youtubeVideoId = activeSourceUrl.match(/(?:youtube\\.com\\/(?:watch\\?v=|embed\\/)|youtu\\.be\\/)([A-Za-z0-9_-]{11})/)?.[1] || null;
+  const isYouTubeSource = Boolean(youtubeVideoId);
   const activeEpisodeId = episode?.id || '';
 
   const persistCheckpoint = useCallback(
@@ -127,7 +129,8 @@ export function VideoPlayerModal({
   useEffect(() => {
     if (!item) return;
     setMediaError(false);
-    setIsBuffering(true);
+    setIsBuffering(!isYouTubeSource);
+    setIsPlaying(false);
     setCurrentTime(0);
     setBufferedEnd(0);
     setSpeedMenuOpen(false);
@@ -138,7 +141,7 @@ export function VideoPlayerModal({
     return () => {
       if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
     };
-  }, [item, activeSourceUrl, revealControls]);
+  }, [item, activeSourceUrl, revealControls, isYouTubeSource]);
 
   useEffect(() => {
     function onFsChange() {
@@ -273,75 +276,87 @@ export function VideoPlayerModal({
       onMouseMove={revealControls}
       onTouchStart={revealControls}
     >
-      {/* Video Element */}
-      <video
-        ref={videoRef}
-        key={activeSourceUrl}
-        src={activeSourceUrl}
-        playsInline
-        autoPlay
-        preload="metadata"
-        onClick={togglePlay}
-        onLoadedMetadata={(e) => {
-          const vid = e.currentTarget;
-          const resolvedDuration =
-            Number.isFinite(vid.duration) && vid.duration > 0
-              ? vid.duration
-              : episode?.durationSeconds || item.durationSeconds;
-          setDuration(resolvedDuration);
-          vid.playbackRate = playbackRate;
-          if (
-            initialProgress &&
-            !initialProgress.completed &&
-            initialProgress.episodeId === activeEpisodeId &&
-            initialProgress.progressSeconds >= 2 &&
-            initialProgress.progressSeconds < resolvedDuration - 4
-          ) {
-            vid.currentTime = initialProgress.progressSeconds;
-            setCurrentTime(initialProgress.progressSeconds);
-          }
-          setIsBuffering(false);
-        }}
-        onTimeUpdate={(e) => {
-          const vid = e.currentTarget;
-          setCurrentTime(vid.currentTime);
-          if (vid.buffered.length > 0) {
-            setBufferedEnd(vid.buffered.end(vid.buffered.length - 1));
-          }
-          persistCheckpoint(false);
-        }}
-        onPlay={() => {
-          setIsPlaying(true);
-          setIsBuffering(false);
-        }}
-        onPause={() => {
-          setIsPlaying(false);
-          persistCheckpoint(true);
-        }}
-        onWaiting={() => setIsBuffering(true)}
-        onPlaying={() => setIsBuffering(false)}
-        onEnded={() => {
-          setIsPlaying(false);
-          persistCheckpoint(true);
-          if (nextEpisode) {
-            onSelectEpisode(nextEpisode);
-          }
-        }}
-        onError={() => {
-          setIsBuffering(false);
-          setMediaError(true);
-        }}
-        className="w-full h-full max-h-screen object-contain cursor-pointer"
-      />
+      {/* Licensed YouTube Open Movies use the official embedded player controls. */}
+      {youtubeVideoId ? (
+        <iframe
+          key={activeSourceUrl}
+          title={item.title}
+          src={`https://www.youtube-nocookie.com/embed/${youtubeVideoId}?autoplay=1&controls=1&playsinline=1&rel=0`}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          className="w-full h-full max-h-screen border-0"
+        />
+      ) : (
+        <video
+          ref={videoRef}
+          key={activeSourceUrl}
+          src={activeSourceUrl}
+          playsInline
+          autoPlay
+          preload="metadata"
+          onClick={togglePlay}
+          onLoadedMetadata={(e) => {
+            const vid = e.currentTarget;
+            const resolvedDuration =
+              Number.isFinite(vid.duration) && vid.duration > 0
+                ? vid.duration
+                : episode?.durationSeconds || item.durationSeconds;
+            setDuration(resolvedDuration);
+            vid.playbackRate = playbackRate;
+            if (
+              initialProgress &&
+              !initialProgress.completed &&
+              initialProgress.episodeId === activeEpisodeId &&
+              initialProgress.progressSeconds >= 2 &&
+              initialProgress.progressSeconds < resolvedDuration - 4
+            ) {
+              vid.currentTime = initialProgress.progressSeconds;
+              setCurrentTime(initialProgress.progressSeconds);
+            }
+            setIsBuffering(false);
+          }}
+          onTimeUpdate={(e) => {
+            const vid = e.currentTarget;
+            setCurrentTime(vid.currentTime);
+            if (vid.buffered.length > 0) {
+              setBufferedEnd(vid.buffered.end(vid.buffered.length - 1));
+            }
+            persistCheckpoint(false);
+          }}
+          onPlay={() => {
+            setIsPlaying(true);
+            setIsBuffering(false);
+          }}
+          onPause={() => {
+            setIsPlaying(false);
+            persistCheckpoint(true);
+          }}
+          onWaiting={() => setIsBuffering(true)}
+          onPlaying={() => setIsBuffering(false)}
+          onEnded={() => {
+            setIsPlaying(false);
+            persistCheckpoint(true);
+            if (nextEpisode) {
+              onSelectEpisode(nextEpisode);
+            }
+          }}
+          onError={() => {
+            setIsBuffering(false);
+            setMediaError(true);
+          }}
+          className="w-full h-full max-h-screen object-contain cursor-pointer"
+        />
+      )}
 
       {/* Buffering / Paused / Error State */}
-      {isBuffering && !mediaError && (
+      {!isYouTubeSource && isBuffering && !mediaError && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
           <div className="w-11 h-11 rounded-full border-2 border-white/20 border-t-amber-500 animate-spin" />
         </div>
       )}
 
-      {!isPlaying && !isBuffering && !mediaError && (
+      {!isYouTubeSource && !isPlaying && !isBuffering && !mediaError && (
         <button
           type="button"
           onClick={togglePlay}
@@ -352,7 +367,7 @@ export function VideoPlayerModal({
         </button>
       )}
 
-      {mediaError && (
+      {!isYouTubeSource && mediaError && (
         <div className="absolute inset-0 flex items-center justify-center bg-black/85 p-6">
           <div className="max-w-sm w-full bg-[#131316] border border-white/10 rounded-2xl p-6 text-center space-y-4">
             <h3 className="font-display text-lg font-semibold text-white">
@@ -506,6 +521,7 @@ export function VideoPlayerModal({
         </div>
       )}
 
+      {!isYouTubeSource && (
       {/* Bottom Controls Bar */}
       <div
         className={`absolute bottom-0 left-0 right-0 px-4 sm:px-6 pb-5 pt-12 bg-gradient-to-t from-black/90 via-black/55 to-transparent space-y-3 transition-opacity duration-200 ${
@@ -690,6 +706,7 @@ export function VideoPlayerModal({
             </button>
           </div>
         </div>
+      )}
       </div>
     </div>
   );
