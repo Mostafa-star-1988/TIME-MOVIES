@@ -27,6 +27,7 @@ const ART: Record<string, { label: string; sky: string; ground: string; shape: s
   wing_it: { label: 'READY FOR TAKEOFF?', sky: '#7bb7d1', ground: '#e0a64d', shape: 'shuttle' },
   glass_half: { label: 'A MATTER OF PERSPECTIVE', sky: '#44345b', ground: '#bd8bdb', shape: 'glass' },
   singularity_2026: { label: 'A PAINTERLY SPACE ADVENTURE', sky: '#102844', ground: '#397eaa', shape: 'singularity' },
+  biscuit_2026: { label: 'A LITTLE HERO WITH A BIG HEART', sky: '#e8bd82', ground: '#9b704d', shape: 'biscuit' },
   tag_team_2024: { label: 'FRIENDS IN FULL COLOR', sky: '#25405c', ground: '#ef8952', shape: 'tagteam' },
   daily_dweebs_2017: { label: 'THE DAILY DOG DAYS', sky: '#e6b56e', ground: '#9d6042', shape: 'dweebs' },
 };
@@ -72,6 +73,8 @@ function SceneArt({ shape, accent }: { shape: string; accent: string }) {
       return <><path d="M0 285 65 215l54 40 58-95 62 80 61-45v105H0Z" fill="#274d67"/><circle cx="105" cy="160" r="48" fill="#f2c18b"/><circle cx="198" cy="160" r="48" fill="#e6a2b4"/><path d="M70 220q35-42 70 0m22 0q35-42 70 0" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round"/><path d="M30 85 70 60m160 35 35-25" stroke="#fff" strokeWidth="5" strokeLinecap="round"/></>;
     case 'dweebs':
       return <><circle cx="225" cy="92" r="48" fill="#ffe2a3"/><path d="M0 290q70-60 145 0t155 0v110H0Z" fill="#9c6745"/><ellipse cx="150" cy="235" rx="72" ry="58" fill="#d6a66e"/><circle cx="125" cy="218" r="8" fill="#262626"/><circle cx="174" cy="218" r="8" fill="#262626"/><ellipse cx="150" cy="242" rx="14" ry="10" fill="#35251e"/><path d="M120 260q30 25 60 0" fill="none" stroke="#35251e" strokeWidth="5" strokeLinecap="round"/><path d="M95 190q-45-30-40 20m150-20q45-30 40 20" fill="none" stroke="#d6a66e" strokeWidth="16" strokeLinecap="round"/></>;
+    case 'biscuit':
+      return <><circle cx="225" cy="95" r="48" fill="#ffe4a6" opacity=".8"/><path d="M0 290q75-55 150 0t150 0v110H0Z" fill="#82634c"/><ellipse cx="150" cy="235" rx="72" ry="60" fill="#c99561"/><path d="M95 202q-40-55-57-12l24 55m143-43q40-55 57-12l-24 55" fill="#c99561"/><circle cx="125" cy="220" r="7" fill="#29221c"/><circle cx="175" cy="220" r="7" fill="#29221c"/><ellipse cx="150" cy="245" rx="14" ry="9" fill="#392820"/><path d="M132 260q18 16 36 0" stroke="#392820" strokeWidth="4" fill="none" strokeLinecap="round"/></>;
     case 'glass':
       return <><path d="M95 95h110l-12 170q-43 40-86 0Z" fill="none" stroke={stroke} strokeWidth="8"/><path d="M100 190h100l-8 75q-42 40-84 0Z" fill={accent} opacity=".7"/><path d="M0 310h300" stroke={stroke} strokeOpacity=".35" strokeWidth="3"/></>;
     default:
