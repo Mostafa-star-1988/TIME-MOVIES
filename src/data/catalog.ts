@@ -600,7 +600,7 @@ export const CATALOG: MediaTitle[] = [
         synopsis: 'The official pilot introducing Dixey and the animated comedy series.',
         videoUrl: 'https://www.youtube.com/watch?v=RJnKaAtBPhA',
       },
-    ],,
+    ],
     recommended: true,
   },
 
