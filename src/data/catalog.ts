@@ -1346,7 +1346,7 @@ export const CATALOG: MediaTitle[] = [
     id: 'the_picnic_1930',
     title: 'The Picnic',
     tagline: 'A restored early animation short from 1930.',
-    description: 'A 1930 Mickey Mouse animated short. The film's surviving title card is used as its artwork.',
+    description: 'A 1930 Mickey Mouse animated short. The film\'s surviving title card is used as its artwork.',
     mediaType: 'movie',
     genres: ['Animation', 'Comedy', 'Classic'],
     releaseYear: 1930,
