@@ -38,6 +38,7 @@ export interface Episode {
   durationLabel: string;
   synopsis: string;
   videoUrl: string;
+  officialInfoUrl?: string;
 }
 
 export interface MediaTitle {
