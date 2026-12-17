@@ -8,7 +8,12 @@ export type Genre =
   | 'Horror'
   | 'Mystery'
   | 'Classic'
-  | 'Experimental';
+  | 'Experimental'
+  | 'Action'
+  | 'Adventure'
+  | 'Drama'
+  | 'Crime'
+  | 'Superhero';
 
 export type PosterMotif =
   | 'prism'
@@ -17,6 +22,12 @@ export type PosterMotif =
   | 'aperture'
   | 'grid'
   | 'monolith';
+
+export interface Season {
+  number: number;
+  releaseYear: number;
+  episodeCount: number;
+}
 
 export interface Episode {
   id: string;
@@ -49,6 +60,10 @@ export interface MediaTitle {
   posterMotif: PosterMotif;
   videoUrl: string;
   episodes?: Episode[];
+  seasons?: Season[];
+  catalogOnly?: boolean;
+  officialInfoUrl?: string;
+  availabilityNote?: string;
   featured?: boolean;
   trending?: boolean;
   recommended?: boolean;
