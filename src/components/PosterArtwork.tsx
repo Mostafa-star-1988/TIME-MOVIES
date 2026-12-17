@@ -26,6 +26,7 @@ const ART: Record<string, { label: string; sky: string; ground: string; shape: s
   charge: { label: 'POWER HAS A PRICE', sky: '#152d40', ground: '#39b8d2', shape: 'battery' },
   wing_it: { label: 'READY FOR TAKEOFF?', sky: '#7bb7d1', ground: '#e0a64d', shape: 'shuttle' },
   glass_half: { label: 'A MATTER OF PERSPECTIVE', sky: '#44345b', ground: '#bd8bdb', shape: 'glass' },
+  singularity_2026: { label: 'A PAINTERLY SPACE ADVENTURE', sky: '#102844', ground: '#397eaa', shape: 'singularity' },
 };
 
 function SceneArt({ shape, accent }: { shape: string; accent: string }) {
@@ -63,6 +64,8 @@ function SceneArt({ shape, accent }: { shape: string; accent: string }) {
       return <><rect x="88" y="105" width="124" height="190" rx="12" fill="#15202b" stroke={accent} strokeWidth="8"/><path d="M128 85h44v20h-44Z" fill={accent}/><path d="m160 132-38 74h30l-12 55 51-83h-32l16-46Z" fill={accent}/><path d="M0 310h300" stroke={stroke} strokeOpacity=".3" strokeWidth="3"/></>;
     case 'shuttle':
       return <><path d="m150 72 48 155-48 48-48-48Z" fill="#f1eee3"/><path d="m102 225-55 72 75-28m76-44 55 72-75-28" fill={accent}/><path d="M150 72v203" stroke="#667d91" strokeWidth="5"/><circle cx="150" cy="180" r="13" fill="#73c6dc"/><path d="M125 300q25 35 50 0l-25 90Z" fill="#e58d3b"/></>;
+    case 'singularity':
+      return <><circle cx="218" cy="118" r="76" fill="#d9b7f4" opacity=".22"/><circle cx="218" cy="118" r="48" fill="none" stroke="#e6d6ff" strokeOpacity=".7" strokeWidth="2"/><path d="M0 270Q55 210 112 258T220 248T300 260V400H0Z" fill="#193b60"/><path d="M0 315Q80 270 150 315T300 300V400H0Z" fill="#245a78"/><path d="M76 208q-18-28 4-47 24-18 42 8 15 24-8 43-21 16-38-4Z" fill="#f3d6a2"/><circle cx="99" cy="187" r="5" fill="#1b2b43"/><path d="M68 211q-20 15-18 36m78-34q18 13 17 31" fill="none" stroke="#f3d6a2" strokeWidth="7" strokeLinecap="round"/><path d="M30 120q40-36 78-8m118 105q35-26 62-6" fill="none" stroke="#b5e7ff" strokeOpacity=".7" strokeWidth="2"/><circle cx="45" cy="70" r="3" fill="#fff"/><circle cx="160" cy="55" r="4" fill="#fff"/><circle cx="270" cy="205" r="3" fill="#fff"/></>;
     case 'glass':
       return <><path d="M95 95h110l-12 170q-43 40-86 0Z" fill="none" stroke={stroke} strokeWidth="8"/><path d="M100 190h100l-8 75q-42 40-84 0Z" fill={accent} opacity=".7"/><path d="M0 310h300" stroke={stroke} strokeOpacity=".35" strokeWidth="3"/></>;
     default:
