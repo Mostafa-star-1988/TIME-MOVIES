@@ -130,7 +130,7 @@ export function TitleDetailModal({
                   className="min-h-[44px] px-4 py-2.5 rounded-lg bg-[#1C1C21] hover:bg-zinc-800 border border-amber-500/30 text-amber-300 font-medium text-sm inline-flex items-center gap-2 transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" />
-                  Watch on official platform
+                  {hasPlayableSource ? 'Watch on official platform' : 'View release details'}
                 </a>
               )}
 {hasPlayableSource && (
