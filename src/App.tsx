@@ -427,14 +427,7 @@ function StreamingApp() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#09090B] text-zinc-100 pb-20 md:pb-0">
-      <TopNav
-        activeTab={activeTab}
-        onSelectTab={handleSelectTab}
-        user={user}
-        authLoading={authLoading}
-        onSignIn={handleSignIn}
-        onSignOut={handleSignOut}
-      />
+      <TopNav activeTab={activeTab} onSelectTab={handleSelectTab} />
 
       <main className="flex-1">
         {/* HOME VIEW */}
