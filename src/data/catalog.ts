@@ -516,6 +516,32 @@ export const CATALOG: MediaTitle[] = [
     posterMotif: 'grid',
     videoUrl: 'https://www.youtube.com/watch?v=lqiN98z6Dak',
   },
+
+  {
+    id: 'singularity_2026',
+    title: 'Singularity',
+    tagline: 'A tiny traveler. A universe on the edge of creation.',
+    description:
+      'When a cosmic event swallows the home of a small space creature, it searches for refuge among luminous beings watched over by a mysterious celestial presence. A painterly science-fiction adventure from Blender Studio.',
+    mediaType: 'movie',
+    genres: ['Sci-Fi', 'Animation', 'Fantasy'],
+    releaseYear: 2026,
+    durationSeconds: 390,
+    durationLabel: '6m 30s',
+    director: 'Andy Goralczyk',
+    studio: 'Blender Studio',
+    license: 'CC BY 4.0 — attribution required',
+    rating: 'PG',
+    posterUrl: null,
+    backdropUrl: null,
+    accentHex: '#8BC8E8',
+    posterMotif: 'orbit',
+    videoUrl: 'https://www.youtube.com/watch?v=l5OZu-IrXpw',
+    featured: true,
+    trending: true,
+    recommended: true,
+  },
+
 ];
 
 export function getTitleById(id: string): MediaTitle | undefined {
