@@ -8,121 +8,111 @@ interface PosterArtworkProps {
   priority?: boolean;
 }
 
-const MOTIF_LABEL: Record<MediaTitle['posterMotif'], string> = {
-  orbit: 'ORBITAL STUDIES',
-  horizon: 'BEYOND THE HORIZON',
-  aperture: 'A NEW PERSPECTIVE',
-  monolith: 'THE UNKNOWN',
-  prism: 'SPECTRUM',
-  grid: 'FUTURE / FORM',
+const ART: Record<string, { label: string; sky: string; ground: string; shape: string }> = {
+  tears_of_steel: { label: 'A FUTURE UNDER FIRE', sky: '#17243b', ground: '#d45b37', shape: 'city' },
+  sintel: { label: 'A DRAGON’S PROMISE', sky: '#192c43', ground: '#d8a36b', shape: 'dragon' },
+  sherlock_holmes_1954: { label: 'THE LONDON MYSTERIES', sky: '#152a32', ground: '#b68a4b', shape: 'detective' },
+  elephants_dream: { label: 'THE MACHINE DREAMS', sky: '#1b2830', ground: '#d07838', shape: 'machine' },
+  big_buck_bunny: { label: 'A VERY BIG ADVENTURE', sky: '#83c9d8', ground: '#6c9a43', shape: 'bunny' },
+  caminandes: { label: 'THE LLAMA CHRONICLES', sky: '#e9a85e', ground: '#a95736', shape: 'llama' },
+  cosmos_laundromat: { label: 'A UNIVERSE OF CHOICES', sky: '#182d4b', ground: '#a66bc2', shape: 'cosmos' },
+  agent_327: { label: 'OPERATION BARBERSHOP', sky: '#182c3a', ground: '#e0a33f', shape: 'agent' },
+  sprite_fright: { label: 'THE FOREST IS ALIVE', sky: '#102e2b', ground: '#7eaa54', shape: 'forest' },
+  night_of_the_living_dead: { label: 'THE NIGHT RETURNS', sky: '#20232b', ground: '#9a9a9a', shape: 'moon' },
+  his_girl_friday: { label: 'DEADLINE AT MIDNIGHT', sky: '#24344a', ground: '#d59a4a', shape: 'press' },
+  blender_open_anthology: { label: 'OPEN MOVIE COLLECTION', sky: '#172b3e', ground: '#bd8b4d', shape: 'reel' },
+  spring: { label: 'A SPIRIT OF THE MOUNTAINS', sky: '#9ab8a7', ground: '#718e62', shape: 'mountain' },
+  coffee_run: { label: 'ONE LAST CUP', sky: '#47332e', ground: '#d58b52', shape: 'coffee' },
+  charge: { label: 'POWER HAS A PRICE', sky: '#152d40', ground: '#39b8d2', shape: 'battery' },
+  wing_it: { label: 'READY FOR TAKEOFF?', sky: '#7bb7d1', ground: '#e0a64d', shape: 'shuttle' },
+  glass_half: { label: 'A MATTER OF PERSPECTIVE', sky: '#44345b', ground: '#bd8bdb', shape: 'glass' },
 };
 
-function PosterGraphic({ item }: { item: MediaTitle }) {
-  const common = {
-    fill: 'none',
-    stroke: item.accentHex,
-    strokeOpacity: 0.72,
-    strokeWidth: 1.15,
-  };
-
-  switch (item.posterMotif) {
-    case 'orbit':
-      return (
-        <svg viewBox="0 0 300 400" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <circle cx="150" cy="188" r="112" {...common} />
-          <circle cx="150" cy="188" r="78" {...common} strokeDasharray="3 7" />
-          <circle cx="150" cy="188" r="34" fill={item.accentHex} fillOpacity=".16" stroke={item.accentHex} />
-          <ellipse cx="150" cy="188" rx="132" ry="48" transform="rotate(-34 150 188)" {...common} />
-          <circle cx="242" cy="105" r="7" fill={item.accentHex} />
-        </svg>
-      );
-    case 'horizon':
-      return (
-        <svg viewBox="0 0 300 400" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <path d="M0 258 58 210 108 238 174 154 224 205 300 132V400H0Z" fill={item.accentHex} fillOpacity=".16" />
-          <path d="M0 284 76 232 132 266 205 190 300 248" {...common} />
-          <circle cx="220" cy="112" r="27" fill={item.accentHex} fillOpacity=".18" stroke={item.accentHex} />
-          <path d="M0 310H300M0 328H300M0 346H300" stroke="white" strokeOpacity=".12" />
-        </svg>
-      );
-    case 'aperture':
-      return (
-        <svg viewBox="0 0 300 400" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <circle cx="150" cy="190" r="104" {...common} />
-          <circle cx="150" cy="190" r="78" {...common} strokeDasharray="2 6" />
-          <path d="m150 86 58 104-58 104-58-104Z" fill={item.accentHex} fillOpacity=".13" stroke={item.accentHex} />
-          <circle cx="150" cy="190" r="19" fill={item.accentHex} fillOpacity=".45" />
-        </svg>
-      );
-    case 'monolith':
-      return (
-        <svg viewBox="0 0 300 400" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <path d="M104 76h92v230h-92z" fill={item.accentHex} fillOpacity=".1" stroke={item.accentHex} />
-          <path d="M120 92h60v198h-60z" {...common} />
-          <path d="M36 306h228M58 322h184M82 338h136" stroke="white" strokeOpacity=".16" />
-          <circle cx="150" cy="178" r="13" fill={item.accentHex} fillOpacity=".5" />
-        </svg>
-      );
-    case 'prism':
-    case 'grid':
+function SceneArt({ shape, accent }: { shape: string; accent: string }) {
+  const stroke = '#fff';
+  switch (shape) {
+    case 'city':
+      return <><path d="M0 255 28 255V170h34v85h19V125h48v130h22V92h45v163h25V150h35v105h44v145H0Z" fill="#101b2b" /><path d="M145 92v163m-92-85v85m112-115v115" stroke={accent} strokeWidth="3" /><path d="M0 275H300" stroke={stroke} strokeOpacity=".55" /><circle cx="228" cy="78" r="27" fill={accent} opacity=".7" /></>;
+    case 'dragon':
+      return <><path d="M0 285 52 190l43 44 52-115 54 112 42-52 57 106v115H0Z" fill="#263f55" /><path d="M68 170q28-78 92-54l35 30-42 8-16 34-21-25-31 20Z" fill={accent} /><path d="M148 153q44-72 82-39l-25 25 35 17-56 8-23 30Z" fill="#d8a36b" /><circle cx="187" cy="144" r="4" fill="#151515" /></>;
+    case 'detective':
+      return <><circle cx="220" cy="115" r="48" fill="#d7c18d" opacity=".25" /><path d="M0 285h300v115H0Z" fill="#101c24" /><path d="M100 215q8-85 54-85t54 85l-14 85h-82Z" fill="#17232b" /><path d="m94 154 61-42 62 42-13 18h-98Z" fill={accent} /><path d="M139 192h32" stroke={stroke} strokeWidth="4" /></>;
+    case 'machine':
+      return <><path d="M0 285 50 245 50 110h200v135l50 40v115H0Z" fill="#24323a" /><g fill="none" stroke={accent} strokeWidth="5"><circle cx="150" cy="192" r="72"/><circle cx="150" cy="192" r="42"/><path d="M150 120v144M78 192h144M100 142l100 100m0-100L100 242"/></g><circle cx="150" cy="192" r="15" fill={accent}/></>;
+    case 'bunny':
+      return <><circle cx="230" cy="85" r="42" fill="#ffe6a4" /><path d="M0 285q75-72 150 0t150 0v115H0Z" fill="#5f914b"/><ellipse cx="150" cy="235" rx="66" ry="76" fill="#eee8d7"/><ellipse cx="119" cy="120" rx="19" ry="73" transform="rotate(-12 119 120)" fill="#eee8d7"/><ellipse cx="166" cy="111" rx="19" ry="78" transform="rotate(12 166 111)" fill="#eee8d7"/><circle cx="132" cy="221" r="6" fill="#202020"/><circle cx="170" cy="221" r="6" fill="#202020"/></>;
+    case 'llama':
+      return <><path d="M0 280 60 210l50 34 45-70 70 83 75-52v195H0Z" fill="#995c49"/><path d="M124 170q-15-35 3-68l18-50 17 6-8 58q32 27 26 72l-9 73h-45Z" fill="#e9d4ad"/><path d="M138 76 130 34l15 17 15-22 7 46Z" fill="#e9d4ad"/><circle cx="157" cy="128" r="4" fill="#282828"/></>;
+    case 'cosmos':
+      return <><circle cx="150" cy="175" r="96" fill={accent} opacity=".25"/><circle cx="150" cy="175" r="68" fill="none" stroke={stroke} strokeOpacity=".6" strokeWidth="2"/><path d="M0 290q65-50 120 0t180 0v110H0Z" fill="#20203b"/><path d="M35 85 44 60m-12 13 24-5M250 210l10-25m-17 12 24-4" stroke={stroke} strokeWidth="3"/><circle cx="150" cy="175" r="28" fill={accent}/></>;
+    case 'agent':
+      return <><path d="M0 290h300v110H0Z" fill="#18232c"/><path d="M83 155q67-70 134 0l-14 30H97Z" fill={accent}/><path d="M112 185h76l-8 94h-60Z" fill="#d7d2c5"/><path d="M125 213h50" stroke="#263b49" strokeWidth="7"/><circle cx="150" cy="168" r="45" fill="#d6a77c"/><path d="M105 157q45-70 90 0l-8 10h-75Z" fill="#18232c"/></>;
+    case 'forest':
+      return <><path d="M0 300 40 120l45 180 37-225 48 225 45-200 44 200 41-165v165H0Z" fill="#173e35"/><circle cx="146" cy="215" r="35" fill={accent}/><circle cx="120" cy="206" r="8" fill="#e8f1c7"/><circle cx="171" cy="206" r="8" fill="#e8f1c7"/><path d="M125 233q22 20 43 0" stroke="#173e35" strokeWidth="5" fill="none"/></>;
+    case 'moon':
+      return <><circle cx="210" cy="105" r="58" fill="#d9d9d2"/><path d="M0 275 70 225l55 35 60-80 115 95v125H0Z" fill="#171a22"/><path d="M95 270q55-80 110 0v90H95Z" fill="#090b10"/><circle cx="145" cy="290" r="5" fill={accent}/></>;
+    case 'press':
+      return <><path d="M35 90h230v220H35Z" fill="#f0e0bf"/><path d="M55 115h190M55 135h140M55 165h190M55 185h190M55 205h120M55 225h190" stroke="#344357" strokeWidth="5"/><path d="M75 245h150v48H75Z" fill={accent}/><path d="M0 310h300v90H0Z" fill="#18243a"/></>;
+    case 'reel':
+      return <><circle cx="150" cy="190" r="112" fill="none" stroke={accent} strokeWidth="20"/><circle cx="150" cy="190" r="65" fill="none" stroke={stroke} strokeOpacity=".6" strokeWidth="4"/><circle cx="150" cy="190" r="20" fill={accent}/><path d="M150 78v224M38 190h224M70 110l160 160m0-160L70 270" stroke={stroke} strokeOpacity=".45" strokeWidth="3"/></>;
+    case 'mountain':
+      return <><path d="M0 280 82 135l43 67 55-115 120 193v120H0Z" fill="#54765f"/><path d="m180 87 28 70-28-17-24 18Z" fill="#f0e9d4"/><path d="M0 315q80-55 150 0t150 0v85H0Z" fill="#3e654f"/><circle cx="65" cy="95" r="35" fill="#f2d7a0" opacity=".8"/></>;
+    case 'coffee':
+      return <><circle cx="220" cy="115" r="55" fill="#d8a06b" opacity=".25"/><path d="M80 170h125v115q-60 70-125 0Z" fill="#f1d2ad"/><path d="M205 195h30q30 48-30 58" fill="none" stroke="#f1d2ad" strokeWidth="14"/><path d="M95 185h95v60H95Z" fill="#68412f"/><path d="M112 145q-15-35 7-45m30 45q-15-35 7-45" stroke="#fff" strokeOpacity=".7" strokeWidth="5" fill="none"/></>;
+    case 'battery':
+      return <><rect x="88" y="105" width="124" height="190" rx="12" fill="#15202b" stroke={accent} strokeWidth="8"/><path d="M128 85h44v20h-44Z" fill={accent}/><path d="m160 132-38 74h30l-12 55 51-83h-32l16-46Z" fill={accent}/><path d="M0 310h300" stroke={stroke} strokeOpacity=".3" strokeWidth="3"/></>;
+    case 'shuttle':
+      return <><path d="m150 72 48 155-48 48-48-48Z" fill="#f1eee3"/><path d="m102 225-55 72 75-28m76-44 55 72-75-28" fill={accent}/><path d="M150 72v203" stroke="#667d91" strokeWidth="5"/><circle cx="150" cy="180" r="13" fill="#73c6dc"/><path d="M125 300q25 35 50 0l-25 90Z" fill="#e58d3b"/></>;
+    case 'glass':
+      return <><path d="M95 95h110l-12 170q-43 40-86 0Z" fill="none" stroke={stroke} strokeWidth="8"/><path d="M100 190h100l-8 75q-42 40-84 0Z" fill={accent} opacity=".7"/><path d="M0 310h300" stroke={stroke} strokeOpacity=".35" strokeWidth="3"/></>;
     default:
-      return (
-        <svg viewBox="0 0 300 400" className="absolute inset-0 h-full w-full" aria-hidden="true">
-          <path d="M0 92H300M0 154H300M0 216H300M0 278H300M0 340H300M60 0V400M120 0V400M180 0V400M240 0V400" stroke="white" strokeOpacity=".1" />
-          <path d="m150 88 82 142H68Z" fill={item.accentHex} fillOpacity=".14" stroke={item.accentHex} strokeOpacity=".8" />
-          <path d="m150 126 56 97H94Z" fill="none" stroke="white" strokeOpacity=".35" />
-        </svg>
-      );
+      return <><circle cx="150" cy="180" r="100" fill="none" stroke={accent} strokeWidth="3"/><path d="M0 290 150 100l150 190v110H0Z" fill={accent} opacity=".22"/></>;
   }
 }
 
 export function PosterArtwork({ item, variant = 'poster', className = '' }: PosterArtworkProps) {
   const isBackdrop = variant === 'backdrop';
+  const art = ART[item.id] ?? {
+    label: item.genres.slice(0, 2).join(' / ').toUpperCase(),
+    sky: '#202b3a',
+    ground: item.accentHex,
+    shape: item.posterMotif,
+  };
   const style = {
     '--poster-accent': item.accentHex,
-    backgroundImage: `radial-gradient(ellipse at 72% 26%, ${item.accentHex}55 0%, transparent 48%), linear-gradient(145deg, #20202a 0%, #101015 52%, #07070a 100%)`,
+    backgroundImage: `linear-gradient(180deg, ${art.sky} 0%, ${art.sky} 44%, ${art.ground} 100%)`,
   } as CSSProperties;
 
   return (
     <div
       role="img"
-      aria-label={`${item.title} — ${item.releaseYear} poster artwork`}
-      className={`relative isolate h-full w-full overflow-hidden bg-[#101015] ${className}`}
+      aria-label={`${item.title} — illustrated original poster, ${item.releaseYear}`}
+      className={`relative isolate h-full w-full overflow-hidden ${className}`}
       style={style}
     >
-      <div className={`absolute inset-0 ${isBackdrop ? 'opacity-55' : 'opacity-90'}`}>
-        <PosterGraphic item={item} />
+      <div className="absolute inset-0">
+        <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
+          <defs>
+            <linearGradient id={`posterShade-${item.id}`} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#000" stopOpacity=".02" />
+              <stop offset="65%" stopColor="#000" stopOpacity=".12" />
+              <stop offset="100%" stopColor="#000" stopOpacity=".9" />
+            </linearGradient>
+          </defs>
+          <SceneArt shape={art.shape} accent={item.accentHex} />
+          <rect width="300" height="400" fill={`url(#posterShade-${item.id})`} />
+          <path d="M18 18h264v364H18Z" fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="1" />
+          <path d="M30 50h52" stroke={item.accentHex} strokeWidth="3" />
+          <text x="30" y="38" fill="#fff" fillOpacity=".78" fontSize="8" letterSpacing="2">{item.studio.toUpperCase().slice(0, 28)}</text>
+          <text x="270" y="38" fill="#fff" fillOpacity=".8" fontSize="10" textAnchor="end">{item.releaseYear}</text>
+          <text x="30" y="310" fill={item.accentHex} fontSize="8" fontWeight="700" letterSpacing="2">{art.label}</text>
+          <text x="30" y="344" fill="#fff" fontSize={item.title.length > 22 ? '17' : '22'} fontWeight="900">{item.title.length > 26 ? item.title.slice(0, 25) + '…' : item.title}</text>
+          <text x="30" y="363" fill="#fff" fillOpacity=".72" fontSize="8" letterSpacing="1.2">{item.genres.slice(0, 2).join('  •  ').toUpperCase()}</text>
+          <rect x="30" y="375" width="42" height="3" fill={item.accentHex} />
+        </svg>
       </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-black/10" />
-      <div className={`absolute inset-0 flex flex-col justify-between ${isBackdrop ? 'p-6 sm:p-9' : 'p-4 sm:p-5'}`}>
-        <div className="relative z-10 flex items-center justify-between gap-2 text-[9px] sm:text-[10px] font-semibold tracking-[0.2em] text-white/65">
-          <span className="truncate">{item.studio}</span>
-          <span className="shrink-0 font-mono">{item.releaseYear}</span>
-        </div>
-        <div className="relative z-10 max-w-[92%] space-y-2">
-          <div className="flex items-center gap-2">
-            <span className="h-px w-6" style={{ backgroundColor: item.accentHex }} />
-            <span className="text-[8px] sm:text-[9px] font-bold tracking-[0.22em]" style={{ color: item.accentHex }}>
-              {MOTIF_LABEL[item.posterMotif]}
-            </span>
-          </div>
-          <h3 className={`font-display font-black leading-[0.98] tracking-tight text-white text-balance ${isBackdrop ? 'text-3xl sm:text-5xl' : 'text-lg sm:text-2xl'}`}>
-            {item.title}
-          </h3>
-          <p className={`text-[9px] sm:text-xs leading-relaxed text-white/60 ${isBackdrop ? 'max-w-lg' : 'line-clamp-2'}`}>
-            {item.tagline}
-          </p>
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            {item.genres.slice(0, 2).map((genre) => (
-              <span key={genre} className="rounded-full border border-white/20 bg-black/25 px-2 py-1 text-[8px] sm:text-[9px] text-white/75">
-                {genre}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="pointer-events-none absolute inset-2 border border-white/10" />
-      <div className="pointer-events-none absolute bottom-0 left-0 h-1 w-full" style={{ backgroundColor: item.accentHex }} />
+      {isBackdrop && <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/10 to-transparent" />}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/[0.04]" />
     </div>
   );
 }
