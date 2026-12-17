@@ -607,7 +607,7 @@ export const CATALOG: MediaTitle[] = [
     backdropUrl: null,
     accentHex: '#D6A56B',
     posterMotif: 'prism',
-    videoUrl: 'https://www.youtube.com/watch?v=Ta78vv-IE9E',
+    videoUrl: 'https://www.youtube.com/watch?v=pKmSdY56VtY',
     recommended: true,
   },
 
