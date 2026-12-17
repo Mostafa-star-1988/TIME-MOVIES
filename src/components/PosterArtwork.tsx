@@ -1,6 +1,23 @@
 import type { CSSProperties } from 'react';
 import type { MediaTitle } from '../types/media';
 
+// Vite fingerprints these bundled images for production builds.
+// The catalog stores readable paths, so resolve each filename against this manifest.
+const posterAssets = import.meta.glob('../assets/images/*.{jpg,jpeg,png,webp}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>;
+
+function resolvePosterUrl(path: string | null | undefined): string | undefined {
+  if (!path) return undefined;
+  if (/^https?:\\/\\//i.test(path)) return path;
+  const filename = path.split('/').pop();
+  if (!filename) return undefined;
+  const match = Object.entries(posterAssets).find(([assetPath]) => assetPath.endsWith('/' + filename));
+  return match?.[1];
+}
+
 interface PosterArtworkProps {
   item: MediaTitle;
   variant?: 'poster' | 'backdrop';
@@ -90,6 +107,7 @@ export function PosterArtwork({ item, variant = 'poster', className = '' }: Post
     ground: item.accentHex,
     shape: item.posterMotif,
   };
+  const posterUrl = resolvePosterUrl(item.posterUrl) ?? resolvePosterUrl(item.backdropUrl);
   const style = {
     '--poster-accent': item.accentHex,
     backgroundImage: `linear-gradient(180deg, ${art.sky} 0%, ${art.sky} 44%, ${art.ground} 100%)`,
@@ -102,7 +120,20 @@ export function PosterArtwork({ item, variant = 'poster', className = '' }: Post
       className={`relative isolate h-full w-full overflow-hidden ${className}`}
       style={style}
     >
-      <div className="absolute inset-0">
+      {posterUrl && (
+        <img
+          src={posterUrl}
+          alt={`Poster for ${item.title}`}
+          loading={priority ? 'eager' : 'lazy'}
+          decoding="async"
+          onError={(event) => {
+            // Keep the original illustrated artwork visible if a remote poster is unavailable.
+            event.currentTarget.style.display = 'none';
+          }}
+          className="absolute inset-0 z-0 h-full w-full object-cover"
+        />
+      )}
+      <div className={`absolute inset-0 ${posterUrl ? 'z-10' : ''}`}>
         <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
           <defs>
             <linearGradient id={`posterShade-${item.id}`} x1="0" y1="0" x2="0" y2="1">
