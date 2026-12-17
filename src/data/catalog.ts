@@ -620,6 +620,53 @@ export const CATALOG: MediaTitle[] = [
     ],
   },
 
+
+  {
+    id: 'tag_team_2024',
+    title: 'Tag Team',
+    tagline: 'Two friends. One city-sized canvas.',
+    description:
+      'A colorful animated buddy adventure about two young friends who turn their city streets into a canvas and must help each other when their creative outing goes wrong. Created and directed by Joseph Jones.',
+    mediaType: 'movie',
+    genres: ['Animation', 'Comedy'],
+    releaseYear: 2024,
+    durationSeconds: 435,
+    durationLabel: '7m 15s',
+    director: 'Joseph Jones',
+    studio: 'Independent',
+    license: 'CC BY 3.0 — attribution required',
+    rating: 'PG',
+    posterUrl: null,
+    backdropUrl: null,
+    accentHex: '#F08A52',
+    posterMotif: 'grid',
+    videoUrl: 'https://www.youtube.com/watch?v=B4DxLPyyqBE',
+    trending: true,
+    recommended: true,
+  },
+  {
+    id: 'daily_dweebs_2017',
+    title: 'The Daily Dweebs',
+    tagline: 'A tiny dog. A very big emotional rollercoaster.',
+    description:
+      'A short animated comedy and pilot episode about Dixey, an energetic pet dog whose everyday life in a 1950s American suburb is full of surprises. Directed by Hjalti Hjálmarsson at Blender Studio.',
+    mediaType: 'movie',
+    genres: ['Animation', 'Comedy'],
+    releaseYear: 2017,
+    durationSeconds: 60,
+    durationLabel: '1m',
+    director: 'Hjalti Hjálmarsson',
+    studio: 'Blender Studio',
+    license: 'CC BY 4.0 — attribution required',
+    rating: 'G',
+    posterUrl: null,
+    backdropUrl: null,
+    accentHex: '#E8A85C',
+    posterMotif: 'aperture',
+    videoUrl: 'https://www.youtube.com/watch?v=RJnKaAtBPhA',
+    recommended: true,
+  },
+
 ];
 
 export function getTitleById(id: string): MediaTitle | undefined {
