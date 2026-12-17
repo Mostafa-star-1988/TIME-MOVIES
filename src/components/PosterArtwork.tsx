@@ -27,6 +27,8 @@ const ART: Record<string, { label: string; sky: string; ground: string; shape: s
   wing_it: { label: 'READY FOR TAKEOFF?', sky: '#7bb7d1', ground: '#e0a64d', shape: 'shuttle' },
   glass_half: { label: 'A MATTER OF PERSPECTIVE', sky: '#44345b', ground: '#bd8bdb', shape: 'glass' },
   singularity_2026: { label: 'A PAINTERLY SPACE ADVENTURE', sky: '#102844', ground: '#397eaa', shape: 'singularity' },
+  tag_team_2024: { label: 'FRIENDS IN FULL COLOR', sky: '#25405c', ground: '#ef8952', shape: 'tagteam' },
+  daily_dweebs_2017: { label: 'THE DAILY DOG DAYS', sky: '#e6b56e', ground: '#9d6042', shape: 'dweebs' },
 };
 
 function SceneArt({ shape, accent }: { shape: string; accent: string }) {
@@ -66,6 +68,10 @@ function SceneArt({ shape, accent }: { shape: string; accent: string }) {
       return <><path d="m150 72 48 155-48 48-48-48Z" fill="#f1eee3"/><path d="m102 225-55 72 75-28m76-44 55 72-75-28" fill={accent}/><path d="M150 72v203" stroke="#667d91" strokeWidth="5"/><circle cx="150" cy="180" r="13" fill="#73c6dc"/><path d="M125 300q25 35 50 0l-25 90Z" fill="#e58d3b"/></>;
     case 'singularity':
       return <><circle cx="218" cy="118" r="76" fill="#d9b7f4" opacity=".22"/><circle cx="218" cy="118" r="48" fill="none" stroke="#e6d6ff" strokeOpacity=".7" strokeWidth="2"/><path d="M0 270Q55 210 112 258T220 248T300 260V400H0Z" fill="#193b60"/><path d="M0 315Q80 270 150 315T300 300V400H0Z" fill="#245a78"/><path d="M76 208q-18-28 4-47 24-18 42 8 15 24-8 43-21 16-38-4Z" fill="#f3d6a2"/><circle cx="99" cy="187" r="5" fill="#1b2b43"/><path d="M68 211q-20 15-18 36m78-34q18 13 17 31" fill="none" stroke="#f3d6a2" strokeWidth="7" strokeLinecap="round"/><path d="M30 120q40-36 78-8m118 105q35-26 62-6" fill="none" stroke="#b5e7ff" strokeOpacity=".7" strokeWidth="2"/><circle cx="45" cy="70" r="3" fill="#fff"/><circle cx="160" cy="55" r="4" fill="#fff"/><circle cx="270" cy="205" r="3" fill="#fff"/></>;
+    case 'tagteam':
+      return <><path d="M0 285 65 215l54 40 58-95 62 80 61-45v105H0Z" fill="#274d67"/><circle cx="105" cy="160" r="48" fill="#f2c18b"/><circle cx="198" cy="160" r="48" fill="#e6a2b4"/><path d="M70 220q35-42 70 0m22 0q35-42 70 0" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round"/><path d="M30 85 70 60m160 35 35-25" stroke="#fff" strokeWidth="5" strokeLinecap="round"/></>;
+    case 'dweebs':
+      return <><circle cx="225" cy="92" r="48" fill="#ffe2a3"/><path d="M0 290q70-60 145 0t155 0v110H0Z" fill="#9c6745"/><ellipse cx="150" cy="235" rx="72" ry="58" fill="#d6a66e"/><circle cx="125" cy="218" r="8" fill="#262626"/><circle cx="174" cy="218" r="8" fill="#262626"/><ellipse cx="150" cy="242" rx="14" ry="10" fill="#35251e"/><path d="M120 260q30 25 60 0" fill="none" stroke="#35251e" strokeWidth="5" strokeLinecap="round"/><path d="M95 190q-45-30-40 20m150-20q45-30 40 20" fill="none" stroke="#d6a66e" strokeWidth="16" strokeLinecap="round"/></>;
     case 'glass':
       return <><path d="M95 95h110l-12 170q-43 40-86 0Z" fill="none" stroke={stroke} strokeWidth="8"/><path d="M100 190h100l-8 75q-42 40-84 0Z" fill={accent} opacity=".7"/><path d="M0 310h300" stroke={stroke} strokeOpacity=".35" strokeWidth="3"/></>;
     default:
