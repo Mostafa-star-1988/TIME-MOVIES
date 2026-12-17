@@ -163,61 +163,70 @@ export function TitleDetailModal({
             </div>
           </div>
 
-          {/* Episodes for TV Series */}
+          {/* Season-aware episode guide */}
           {item.episodes && item.episodes.length > 0 && (
-            <div className="space-y-3 pt-4 border-t border-white/[0.08]">
-              <div className="flex items-center justify-between">
-                <h3 className="font-display text-lg font-semibold text-white">
-                  Episodes
-                </h3>
+            <section className="space-y-5 pt-4 border-t border-white/[0.08]">
+              <div className="flex items-end justify-between gap-3">
+                <div>
+                  <h3 className="font-display text-lg font-semibold text-white">Seasons & Episodes</h3>
+                  <p className="mt-1 text-xs text-zinc-400">Choose a season, then select an available episode.</p>
+                </div>
                 <span className="text-xs text-zinc-400 tabular-nums">
-                  Season 1 · {item.episodes.length} Episodes
+                  {new Set(item.episodes.map((ep) => ep.season)).size} Seasons · {item.episodes.length} Episodes
                 </span>
               </div>
-
-              <div className="divide-y divide-white/[0.06] border border-white/[0.08] rounded-xl overflow-hidden bg-[#09090B]/60">
-                {item.episodes.map((ep) => {
-                  const isCurrentEp = progress?.episodeId === ep.id;
+              {Array.from(new Set(item.episodes.map((ep) => ep.season)))
+                .sort((a, b) => a - b)
+                .map((seasonNumber) => {
+                  const seasonEpisodes = item.episodes!.filter((ep) => ep.season === seasonNumber).sort((a, b) => a.number - b.number);
+                  const seasonInfo = item.seasons?.find((season) => season.number === seasonNumber);
                   return (
-                    <button
-                      key={ep.id}
-                      type="button"
-                      onClick={() => onPlay(item, ep)}
-                      className="w-full p-4 text-left flex items-center justify-between gap-4 hover:bg-white/[0.04] transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-start gap-4 min-w-0">
-                        <span className="font-mono-time text-sm text-zinc-500 pt-0.5 shrink-0">
-                          {String(ep.number).padStart(2, '0')}
-                        </span>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <p className="font-medium text-sm sm:text-base text-white truncate">
-                              {ep.title}
-                            </p>
-                            {isCurrentEp && !progress?.completed && (
-                              <span className="text-xs text-amber-400 shrink-0">
-                                In progress
-                              </span>
-                            )}
-                          </div>
-                          <p className="text-xs text-zinc-400 mt-1 line-clamp-2">
-                            {ep.synopsis}
-                          </p>
+                    <div key={seasonNumber} className="overflow-hidden rounded-xl border border-white/[0.09] bg-[#09090B]/60">
+                      <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-4 py-3">
+                        <div>
+                          <h4 className="font-semibold text-white">Season {seasonNumber}</h4>
+                          {seasonInfo && <p className="mt-0.5 text-xs text-zinc-500">{seasonInfo.releaseYear}</p>}
                         </div>
-                      </div>
-                      <div className="flex items-center gap-3 shrink-0">
                         <span className="text-xs text-zinc-400 tabular-nums">
-                          {ep.durationLabel}
-                        </span>
-                        <span className="w-9 h-9 rounded-full bg-white/10 hover:bg-amber-500 text-white hover:text-zinc-950 flex items-center justify-center transition-colors">
-                          <Play className="w-4 h-4 fill-current ml-0.5" />
+                          {seasonInfo?.episodeCount ?? seasonEpisodes.length} Episodes
                         </span>
                       </div>
-                    </button>
+                      <div className="divide-y divide-white/[0.06]">
+                        {seasonEpisodes.map((ep) => {
+                          const isCurrentEp = progress?.episodeId === ep.id;
+                          return (
+                            <button
+                              key={ep.id}
+                              type="button"
+                              onClick={() => onPlay(item, ep)}
+                              className="flex w-full items-center justify-between gap-4 p-4 text-left transition-colors hover:bg-white/[0.04] cursor-pointer"
+                            >
+                              <div className="flex min-w-0 items-start gap-4">
+                                <span className="shrink-0 pt-0.5 font-mono-time text-sm text-zinc-500">
+                                  {String(ep.number).padStart(2, '0')}
+                                </span>
+                                <div className="min-w-0">
+                                  <div className="flex items-center gap-2">
+                                    <p className="truncate text-sm font-medium text-white sm:text-base">{ep.title}</p>
+                                    {isCurrentEp && !progress?.completed && <span className="shrink-0 text-xs text-amber-400">In progress</span>}
+                                  </div>
+                                  <p className="mt-1 line-clamp-2 text-xs text-zinc-400">{ep.synopsis}</p>
+                                </div>
+                              </div>
+                              <div className="flex shrink-0 items-center gap-3">
+                                <span className="text-xs tabular-nums text-zinc-400">{ep.durationLabel}</span>
+                                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-amber-500 hover:text-zinc-950">
+                                  <Play className="ml-0.5 h-4 w-4 fill-current" />
+                                </span>
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   );
                 })}
-              </div>
-            </div>
+            </section>
           )}
 
           {/* Related titles */}
