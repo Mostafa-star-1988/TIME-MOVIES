@@ -189,14 +189,14 @@ export const CATALOG: MediaTitle[] = [
     durationLabel: '3 Episodes · 6m 26s',
     director: 'Pablo Vazquez & Beorn Leonard',
     studio: 'Blender Institute',
-    license: 'CC BY 4.0',
+    license: 'CC BY 3.0 / CC BY-SA 3.0 — varies by short',
     rating: 'TV-G',
     posterUrl: '/src/assets/images/poster_alpine_horizon_1797327652525.jpg',
     backdropUrl: '/src/assets/images/poster_alpine_horizon_1797327652525.jpg',
     accentHex: '#F43F5E',
     posterMotif: 'horizon',
     videoUrl:
-      'https://www.youtube.com/watch?v=JOhiWY7XmoY',
+      'https://upload.wikimedia.org/wikipedia/commons/d/d0/Caminandes-_Llama_Drama_-_Short_Movie.ogv',
     trending: true,
     recommended: true,
     episodes: [
@@ -210,7 +210,7 @@ export const CATALOG: MediaTitle[] = [
         synopsis:
           'Koro the llama tries to cross a busy Patagonian road.',
         videoUrl:
-          'https://archive.org/download/Caminandesep13BlenderAnimatedShort2013/Caminandes%20(ep%201-3)%20Blender%20Animated%20Short%2C%202013.mp4',
+          'https://upload.wikimedia.org/wikipedia/commons/d/d0/Caminandes-_Llama_Drama_-_Short_Movie.ogv',
       },
       {
         id: 'cam_ep2',
@@ -565,16 +565,16 @@ export const CATALOG: MediaTitle[] = [
   },
 
   {
-    id: 'daily_dweebs_series',
+    id: 'daily_dweebs_2017',
     title: 'The Daily Dweebs',
-    tagline: 'A little dog. A whole lot of personality.',
+    tagline: 'A tiny pet with a big personality.',
     description:
-      'An animated comedy series concept from Blender Studio about Dixey, a pet dog navigating everyday life in a 1950s American suburb. The official release is the pilot episode; no additional finished episodes are listed, so the catalogue clearly labels the available episode count.',
-    mediaType: 'series',
+      'A one-minute animated comedy from Blender Studio, directed by Hjalti Hjálmarsson. This is a standalone short film/pilot concept, not a multi-episode season.',
+    mediaType: 'movie',
     genres: ['Animation', 'Comedy'],
     releaseYear: 2017,
     durationSeconds: 60,
-    durationLabel: '1 Pilot Episode · 1m',
+    durationLabel: '1m',
     director: 'Hjalti Hjálmarsson',
     studio: 'Blender Studio',
     license: 'CC BY 4.0 — attribution required',
@@ -585,18 +585,6 @@ export const CATALOG: MediaTitle[] = [
     posterMotif: 'aperture',
     videoUrl: 'https://www.youtube.com/watch?v=RJnKaAtBPhA',
     recommended: true,
-    episodes: [
-      {
-        id: 'dweebs_pilot',
-        season: 1,
-        number: 1,
-        title: 'Pilot',
-        durationSeconds: 60,
-        durationLabel: '1m',
-        synopsis: 'Meet Dixey, an energetic pet dog whose everyday adventures turn into a small emotional rollercoaster.',
-        videoUrl: 'https://www.youtube.com/watch?v=RJnKaAtBPhA',
-      },
-    ],
   },
 
 
@@ -609,8 +597,8 @@ export const CATALOG: MediaTitle[] = [
     mediaType: 'movie',
     genres: ['Fantasy', 'Animation'],
     releaseYear: 2018,
-    durationSeconds: 180,
-    durationLabel: '3m',
+    durationSeconds: 237,
+    durationLabel: '3m 57s',
     director: 'Daniel Martinez Lara',
     studio: 'Blender Studio',
     license: 'CC BY 4.0 — attribution required',
