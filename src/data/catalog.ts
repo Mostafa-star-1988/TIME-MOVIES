@@ -9,6 +9,11 @@ export const ALL_GENRES: Genre[] = [
   'Horror',
   'Classic',
   'Experimental',
+  'Action',
+  'Adventure',
+  'Drama',
+  'Crime',
+  'Superhero',
 ];
 
 export const CATALOG: MediaTitle[] = [

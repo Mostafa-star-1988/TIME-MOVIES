@@ -67,6 +67,7 @@ function getTabFromHash(): ActiveTab {
 function StreamingApp() {
   const [activeTab, setActiveTab] = useState<ActiveTab>(() => getTabFromHash());
   const [selectedGenre, setSelectedGenre] = useState<Genre | 'All'>('All');
+  const [selectedYear, setSelectedYear] = useState<number | 'All'>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [featuredIndex, setFeaturedIndex] = useState(0);
 
@@ -381,8 +382,11 @@ function StreamingApp() {
     if (selectedGenre !== 'All') {
       base = base.filter((i) => i.genres.includes(selectedGenre));
     }
+    if (selectedYear !== 'All') {
+      base = base.filter((i) => i.releaseYear === selectedYear);
+    }
     return base;
-  }, [activeTab, selectedGenre]);
+  }, [activeTab, selectedGenre, selectedYear]);
 
   const watchlistItems = useMemo(() => {
     return watchlist
@@ -414,6 +418,7 @@ function StreamingApp() {
   const handleSelectTab = (tab: ActiveTab) => {
     setActiveTab(tab);
     setSelectedGenre('All');
+    setSelectedYear('All');
     if (window.location.hash !== `#${tab}`) {
       window.location.hash = tab;
     }
@@ -619,6 +624,29 @@ function StreamingApp() {
               <span className="text-xs text-zinc-400 tabular-nums shrink-0">
                 {filteredByGenre.length} {filteredByGenre.length === 1 ? 'Title' : 'Titles'}
               </span>
+            </div>
+
+            <div className="space-y-2">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">Browse by release year</p>
+              <div role="group" aria-label="Filter by release year" className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button
+                  type="button"
+                  aria-pressed={selectedYear === 'All'}
+                  onClick={() => setSelectedYear('All')}
+                  className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${selectedYear === 'All' ? 'bg-amber-500 text-zinc-950' : 'border border-white/[0.08] bg-[#131316] text-zinc-300 hover:text-white'}`}
+                >All Years</button>
+                {Array.from(new Set(CATALOG.filter((item) => item.mediaType === (activeTab === 'movies' ? 'movie' : 'series')).map((item) => item.releaseYear)))
+                  .sort((a, b) => b - a)
+                  .map((year) => (
+                    <button
+                      key={year}
+                      type="button"
+                      aria-pressed={selectedYear === year}
+                      onClick={() => setSelectedYear(year)}
+                      className={`min-h-[36px] rounded-lg px-3 py-1.5 text-xs font-semibold tabular-nums whitespace-nowrap transition-colors cursor-pointer ${selectedYear === year ? 'bg-amber-500 text-zinc-950' : 'border border-white/[0.08] bg-[#131316] text-zinc-300 hover:text-white'}`}
+                    >{year}</button>
+                  ))}
+              </div>
             </div>
 
             <div
