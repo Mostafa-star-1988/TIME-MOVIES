@@ -11,7 +11,7 @@ const posterAssets = import.meta.glob('../assets/images/*.{jpg,jpeg,png,webp}', 
 
 function resolvePosterUrl(path: string | null | undefined): string | undefined {
   if (!path) return undefined;
-  if (/^https?:\\/\\//i.test(path)) return path;
+  if (path.startsWith('https://') || path.startsWith('http://')) return path;
   const filename = path.split('/').pop();
   if (!filename) return undefined;
   const match = Object.entries(posterAssets).find(([assetPath]) => assetPath.endsWith('/' + filename));
