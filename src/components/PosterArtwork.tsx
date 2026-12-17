@@ -116,44 +116,45 @@ export function PosterArtwork({ item, variant = 'poster', className = '', priori
   return (
     <div
       role="img"
-      aria-label={`${item.title} — illustrated original poster, ${item.releaseYear}`}
+      aria-label={`${item.title} — ${posterUrl ? 'poster' : 'illustrated placeholder'}, ${item.releaseYear}`}
       className={`relative isolate h-full w-full overflow-hidden ${className}`}
       style={style}
     >
-      {posterUrl && (
+      {posterUrl ? (
         <img
           src={posterUrl}
           alt={`Poster for ${item.title}`}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
           onError={(event) => {
-            // Keep the original illustrated artwork visible if a remote poster is unavailable.
+            // Hide a missing remote image; the CSS background remains as a neutral fallback.
             event.currentTarget.style.display = 'none';
           }}
           className="absolute inset-0 z-0 h-full w-full object-cover"
         />
+      ) : (
+        <div className="absolute inset-0 z-0">
+          <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
+            <defs>
+              <linearGradient id={`posterShade-${item.id}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#000" stopOpacity=".02" />
+                <stop offset="65%" stopColor="#000" stopOpacity=".12" />
+                <stop offset="100%" stopColor="#000" stopOpacity=".9" />
+              </linearGradient>
+            </defs>
+            <SceneArt shape={art.shape} accent={item.accentHex} />
+            <rect width="300" height="400" fill={`url(#posterShade-${item.id})`} />
+            <path d="M18 18h264v364H18Z" fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="1" />
+            <path d="M30 50h52" stroke={item.accentHex} strokeWidth="3" />
+            <text x="30" y="38" fill="#fff" fillOpacity=".78" fontSize="8" letterSpacing="2">{item.studio.toUpperCase().slice(0, 28)}</text>
+            <text x="270" y="38" fill="#fff" fillOpacity=".8" fontSize="10" textAnchor="end">{item.releaseYear}</text>
+            <text x="30" y="310" fill={item.accentHex} fontSize="8" fontWeight="700" letterSpacing="2">{art.label}</text>
+            <text x="30" y="344" fill="#fff" fontSize={item.title.length > 22 ? '17' : '22'} fontWeight="900">{item.title.length > 26 ? item.title.slice(0, 25) + '…' : item.title}</text>
+            <text x="30" y="363" fill="#fff" fillOpacity=".72" fontSize="8" letterSpacing="1.2">{item.genres.slice(0, 2).join('  •  ').toUpperCase()}</text>
+            <rect x="30" y="375" width="42" height="3" fill={item.accentHex} />
+          </svg>
+        </div>
       )}
-      <div className={`absolute inset-0 ${posterUrl ? 'z-10' : ''}`}>
-        <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden="true">
-          <defs>
-            <linearGradient id={`posterShade-${item.id}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#000" stopOpacity=".02" />
-              <stop offset="65%" stopColor="#000" stopOpacity=".12" />
-              <stop offset="100%" stopColor="#000" stopOpacity=".9" />
-            </linearGradient>
-          </defs>
-          <SceneArt shape={art.shape} accent={item.accentHex} />
-          <rect width="300" height="400" fill={`url(#posterShade-${item.id})`} />
-          <path d="M18 18h264v364H18Z" fill="none" stroke="#fff" strokeOpacity=".28" strokeWidth="1" />
-          <path d="M30 50h52" stroke={item.accentHex} strokeWidth="3" />
-          <text x="30" y="38" fill="#fff" fillOpacity=".78" fontSize="8" letterSpacing="2">{item.studio.toUpperCase().slice(0, 28)}</text>
-          <text x="270" y="38" fill="#fff" fillOpacity=".8" fontSize="10" textAnchor="end">{item.releaseYear}</text>
-          <text x="30" y="310" fill={item.accentHex} fontSize="8" fontWeight="700" letterSpacing="2">{art.label}</text>
-          <text x="30" y="344" fill="#fff" fontSize={item.title.length > 22 ? '17' : '22'} fontWeight="900">{item.title.length > 26 ? item.title.slice(0, 25) + '…' : item.title}</text>
-          <text x="30" y="363" fill="#fff" fillOpacity=".72" fontSize="8" letterSpacing="1.2">{item.genres.slice(0, 2).join('  •  ').toUpperCase()}</text>
-          <rect x="30" y="375" width="42" height="3" fill={item.accentHex} />
-        </svg>
-      </div>
       {isBackdrop && <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/10 to-transparent" />}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/[0.04]" />
     </div>
