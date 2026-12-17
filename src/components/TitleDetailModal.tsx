@@ -215,7 +215,7 @@ export function TitleDetailModal({
                         {seasonEpisodes.map((ep) => {
                           const isCurrentEp = progress?.episodeId === ep.id;
                           return (
-                            {ep.videoUrl ? (
+                            ep.videoUrl ? (
                             <button
                               key={ep.id}
                               type="button"
@@ -260,7 +260,7 @@ export function TitleDetailModal({
                                 </div>
                                 <span className="text-xs tabular-nums text-zinc-400">{ep.durationLabel}</span>
                               </a>
-                            ) : null}
+                            ) : null
                           );
                         })}
                       </div>
