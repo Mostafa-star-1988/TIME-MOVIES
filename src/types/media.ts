@@ -15,7 +15,8 @@ export type Genre =
   | 'Crime'
   | 'Superhero'
   | 'Documentary'
-  | 'Nature & Wildlife';
+  | 'Nature & Wildlife'
+  | 'Live Action';
 
 export type PosterMotif =
   | 'prism'
