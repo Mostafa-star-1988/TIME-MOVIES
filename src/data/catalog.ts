@@ -185,8 +185,8 @@ export const CATALOG: MediaTitle[] = [
     mediaType: 'series',
     genres: ['Animation', 'Comedy'],
     releaseYear: 2013,
-    durationSeconds: 682,
-    durationLabel: '3 Episodes',
+    durationSeconds: 386,
+    durationLabel: '3 Episodes · 6m 26s',
     director: 'Pablo Vazquez & Beorn Leonard',
     studio: 'Blender Institute',
     license: 'CC BY 4.0',
@@ -196,7 +196,7 @@ export const CATALOG: MediaTitle[] = [
     accentHex: '#F43F5E',
     posterMotif: 'horizon',
     videoUrl:
-      'https://archive.org/download/Caminandesep13BlenderAnimatedShort2013/Caminandes%20(ep%201-3)%20Blender%20Animated%20Short%2C%202013.mp4',
+      'https://www.youtube.com/watch?v=JOhiWY7XmoY',
     trending: true,
     recommended: true,
     episodes: [
@@ -204,11 +204,11 @@ export const CATALOG: MediaTitle[] = [
         id: 'cam_ep1',
         season: 1,
         number: 1,
-        title: 'Llama Drama Trilogy Cut',
-        durationSeconds: 386,
-        durationLabel: '6m',
+        title: 'Llama Drama',
+        durationSeconds: 90,
+        durationLabel: '1m 30s',
         synopsis:
-          'Koro confronts an elusive desert highway crossing and early Patagonian trials.',
+          'Koro the llama tries to cross a busy Patagonian road.',
         videoUrl:
           'https://archive.org/download/Caminandesep13BlenderAnimatedShort2013/Caminandes%20(ep%201-3)%20Blender%20Animated%20Short%2C%202013.mp4',
       },
@@ -218,7 +218,7 @@ export const CATALOG: MediaTitle[] = [
         number: 2,
         title: 'Gran Dillama',
         durationSeconds: 146,
-        durationLabel: '2m',
+        durationLabel: '2m 26s',
         synopsis:
           'Koro discovers that the grass really does look greener on the other side of an electrified fence.',
         videoUrl:
@@ -230,7 +230,7 @@ export const CATALOG: MediaTitle[] = [
         number: 3,
         title: 'Llamigos',
         durationSeconds: 150,
-        durationLabel: '3m',
+        durationLabel: '2m 30s',
         synopsis:
           'In the dead of Patagonian winter, Koro battles Oti the penguin for the last tasty berries.',
         videoUrl:
@@ -563,6 +563,42 @@ export const CATALOG: MediaTitle[] = [
     trending: true,
     recommended: true,
   },
+
+  {
+    id: 'daily_dweebs_series',
+    title: 'The Daily Dweebs',
+    tagline: 'A little dog. A whole lot of personality.',
+    description:
+      'An animated comedy series concept from Blender Studio about Dixey, a pet dog navigating everyday life in a 1950s American suburb. The official release is the pilot episode; no additional finished episodes are listed, so the catalogue clearly labels the available episode count.',
+    mediaType: 'series',
+    genres: ['Animation', 'Comedy'],
+    releaseYear: 2017,
+    durationSeconds: 60,
+    durationLabel: '1 Pilot Episode · 1m',
+    director: 'Hjalti Hjálmarsson',
+    studio: 'Blender Studio',
+    license: 'CC BY 4.0 — attribution required',
+    rating: 'G',
+    posterUrl: null,
+    backdropUrl: null,
+    accentHex: '#E8A85C',
+    posterMotif: 'aperture',
+    videoUrl: 'https://www.youtube.com/watch?v=RJnKaAtBPhA',
+    recommended: true,
+    episodes: [
+      {
+        id: 'dweebs_pilot',
+        season: 1,
+        number: 1,
+        title: 'Pilot',
+        durationSeconds: 60,
+        durationLabel: '1m',
+        synopsis: 'Meet Dixey, an energetic pet dog whose everyday adventures turn into a small emotional rollercoaster.',
+        videoUrl: 'https://www.youtube.com/watch?v=RJnKaAtBPhA',
+      },
+    ],
+  },
+
 ];
 
 export function getTitleById(id: string): MediaTitle | undefined {
