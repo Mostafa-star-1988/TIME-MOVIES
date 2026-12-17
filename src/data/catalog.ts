@@ -599,6 +599,30 @@ export const CATALOG: MediaTitle[] = [
     ],
   },
 
+
+  {
+    id: 'hero_2018',
+    title: 'Hero',
+    tagline: 'A hand-drawn fantasy journey about courage.',
+    description:
+      'A short 2D/3D animated fantasy film directed by Daniel Martinez Lara, created as an open Blender movie to showcase Grease Pencil animation. Licensed under Creative Commons Attribution 4.0.',
+    mediaType: 'movie',
+    genres: ['Fantasy', 'Animation'],
+    releaseYear: 2018,
+    durationSeconds: 180,
+    durationLabel: '3m',
+    director: 'Daniel Martinez Lara',
+    studio: 'Blender Studio',
+    license: 'CC BY 4.0 — attribution required',
+    rating: 'PG',
+    posterUrl: null,
+    backdropUrl: null,
+    accentHex: '#D6A56B',
+    posterMotif: 'prism',
+    videoUrl: 'https://www.youtube.com/watch?v=Ta78vv-IE9E',
+    recommended: true,
+  },
+
 ];
 
 export function getTitleById(id: string): MediaTitle | undefined {
