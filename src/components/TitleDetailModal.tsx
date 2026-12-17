@@ -48,6 +48,7 @@ export function TitleDetailModal({
 
   const canResume =
     progress && !progress.completed && progress.progressSeconds >= 2;
+  const hasPlayableSource = Boolean(item.videoUrl || item.episodes?.some((ep) => ep.videoUrl));
 
   return (
     <div
@@ -132,6 +133,7 @@ export function TitleDetailModal({
                   Watch on official platform
                 </a>
               )}
+{hasPlayableSource && (
               <button
                 type="button"
                 onClick={() => onPlay(item, activeEpisode)}
@@ -144,6 +146,7 @@ export function TitleDetailModal({
                   ? `Play Episode ${activeEpisode?.number ?? 1}`
                   : 'Play Film'}
               </button>
+              )}
 
               <button
                 type="button"
@@ -212,6 +215,7 @@ export function TitleDetailModal({
                         {seasonEpisodes.map((ep) => {
                           const isCurrentEp = progress?.episodeId === ep.id;
                           return (
+                            {ep.videoUrl ? (
                             <button
                               key={ep.id}
                               type="button"
@@ -237,6 +241,26 @@ export function TitleDetailModal({
                                 </span>
                               </div>
                             </button>
+                            ) : ep.officialInfoUrl ? (
+                              <a
+                                key={ep.id}
+                                href={ep.officialInfoUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                referrerPolicy="no-referrer"
+                                className="flex w-full items-center justify-between gap-4 p-4 text-left transition-colors hover:bg-white/[0.04]"
+                              >
+                                <div className="flex min-w-0 items-start gap-4">
+                                  <span className="shrink-0 pt-0.5 font-mono-time text-sm text-zinc-500">{String(ep.number).padStart(2, '0')}</span>
+                                  <div className="min-w-0">
+                                    <p className="truncate text-sm font-medium text-white sm:text-base">{ep.title}</p>
+                                    <p className="mt-1 line-clamp-2 text-xs text-zinc-400">{ep.synopsis}</p>
+                                    <span className="mt-1 inline-flex items-center gap-1 text-xs text-amber-300"><ExternalLink className="h-3 w-3" /> Open official episode page</span>
+                                  </div>
+                                </div>
+                                <span className="text-xs tabular-nums text-zinc-400">{ep.durationLabel}</span>
+                              </a>
+                            ) : null}
                           );
                         })}
                       </div>
