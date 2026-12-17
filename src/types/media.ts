@@ -13,7 +13,9 @@ export type Genre =
   | 'Adventure'
   | 'Drama'
   | 'Crime'
-  | 'Superhero';
+  | 'Superhero'
+  | 'Documentary'
+  | 'Nature & Wildlife';
 
 export type PosterMotif =
   | 'prism'
