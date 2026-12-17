@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Check, Play, Plus, X } from 'lucide-react';
+import { Check, ExternalLink, Play, Plus, X } from 'lucide-react';
 import type { Episode, MediaTitle, WatchProgressRecord } from '../types/media';
 import { PosterArtwork } from './PosterArtwork';
 
@@ -113,8 +113,25 @@ export function TitleDetailModal({
             <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
               {item.description}
             </p>
+            {item.availabilityNote && (
+              <p className="text-xs text-zinc-500 leading-relaxed">
+                {item.availabilityNote}
+              </p>
+            )}
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
+              {item.officialInfoUrl && (
+                <a
+                  href={item.officialInfoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  referrerPolicy="no-referrer"
+                  className="min-h-[44px] px-4 py-2.5 rounded-lg bg-[#1C1C21] hover:bg-zinc-800 border border-amber-500/30 text-amber-300 font-medium text-sm inline-flex items-center gap-2 transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  Watch on official platform
+                </a>
+              )}
               <button
                 type="button"
                 onClick={() => onPlay(item, activeEpisode)}
