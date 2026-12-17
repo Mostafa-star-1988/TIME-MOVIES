@@ -99,7 +99,7 @@ function SceneArt({ shape, accent }: { shape: string; accent: string }) {
   }
 }
 
-export function PosterArtwork({ item, variant = 'poster', className = '' }: PosterArtworkProps) {
+export function PosterArtwork({ item, variant = 'poster', className = '', priority = false }: PosterArtworkProps) {
   const isBackdrop = variant === 'backdrop';
   const art = ART[item.id] ?? {
     label: item.genres.slice(0, 2).join(' / ').toUpperCase(),
